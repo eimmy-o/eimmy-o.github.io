@@ -1,27 +1,11 @@
 import { motion } from 'framer-motion'
-import { Sparkles, Leaf, Feather, CheckCircle2 } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react'
+import Navbar from './components/Navbar'
+import { useLanguage } from './context/LanguageContext'
+import { PROFILE } from './data/content'
 
-const PALETTE = [
-  { name: 'Pergamino', token: 'pergamino', hex: '#F3EBDD', role: 'Fondo principal', bgClass: 'bg-pergamino', darkText: true },
-  { name: 'Pergamino Light', token: 'pergamino-light', hex: '#FAF6EE', role: 'Tarjetas / Superficies', bgClass: 'bg-pergamino-light', darkText: true },
-  { name: 'Salvia', token: 'salvia', hex: '#A9BC94', role: 'Acento botánico suave', bgClass: 'bg-salvia', darkText: true },
-  { name: 'Bosque', token: 'bosque', hex: '#2F4A2C', role: 'Texto principal y acento primario', bgClass: 'bg-bosque', darkText: false },
-  { name: 'Tinta', token: 'tinta', hex: '#243023', role: 'Párrafos largos', bgClass: 'bg-tinta', darkText: false },
-  { name: 'Ciruela', token: 'ciruela', hex: '#6E2A4C', role: 'Acento editorial profundo', bgClass: 'bg-ciruela', darkText: false },
-  { name: 'Lavanda', token: 'lavanda', hex: '#B9A3D6', role: 'Detalle fantasía sutil', bgClass: 'bg-lavanda', darkText: true },
-  { name: 'Dorado', token: 'dorado', hex: '#B8914A', role: 'Resaltado cálido / foco', bgClass: 'bg-dorado', darkText: false },
-]
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.08 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
+const fadeUp = {
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
@@ -30,122 +14,189 @@ const itemVariants = {
 }
 
 export default function App() {
+  const { lang, t } = useLanguage()
+
   return (
-    <div className="min-h-screen px-5 py-10 sm:px-8 md:py-16">
-      <motion.main
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        className="mx-auto max-w-4xl space-y-12"
-      >
-        {/* Header / Hero de prueba */}
-        <motion.header
-          variants={itemVariants}
-          className="rounded-2xl border border-bosque/12 bg-pergamino-light/90 p-7 shadow-sm sm:p-10"
+    <div id="top" className="min-h-screen bg-pergamino text-bosque">
+      <Navbar />
+
+      <main className="mx-auto max-w-5xl space-y-20 px-5 pt-28 pb-20 sm:px-8">
+        {/* Hero Preview */}
+        <motion.section
+          key={`hero-${lang}`}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="rounded-2xl border border-bosque/12 bg-pergamino-light/90 p-7 shadow-xs sm:p-11"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-dorado/30 bg-pergamino px-3.5 py-1 font-mono text-xs font-medium text-bosque">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-dorado/30 bg-pergamino px-3.5 py-1 font-mono text-xs font-medium text-bosque">
             <Sparkles className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
-            <span>ETAPA 1 · DESIGN SYSTEM READY</span>
+            <span>{t.hero.eyebrow}</span>
           </div>
 
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-bosque sm:text-5xl">
-            Cozy Fantasy <span className="italic font-normal text-ciruela">Editorial</span>
-          </h1>
-
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-tinta">
-            Base visual y técnica configurada para <strong className="font-semibold text-bosque">eimmy-o.github.io</strong>.
-            Estructura clara y escaneable para reclutadores de Producto y UX, con calidez de pergamino,
-            acentos botánicos y micro-interacciones suaves.
+          <p className="font-mono text-xs uppercase tracking-wider text-dorado">
+            {t.hero.greeting}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-bosque/80">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-salvia/25 px-2.5 py-1">
-              <CheckCircle2 className="h-3.5 w-3.5 text-bosque" aria-hidden="true" />
-              Vite + React + Tailwind CSS
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-lavanda/25 px-2.5 py-1">
-              <Feather className="h-3.5 w-3.5 text-ciruela" aria-hidden="true" />
-              Framer Motion + Lucide
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-dorado/15 px-2.5 py-1">
-              <Leaf className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
-              SVG Paper Grain (3.5%)
-            </span>
-          </div>
-        </motion.header>
+          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-bosque sm:text-5xl">
+            {t.hero.headlineStart}
+            <em className="font-normal italic text-ciruela">{t.hero.headlineAccent}</em>
+            {t.hero.headlineEnd}
+          </h1>
 
-        {/* Paleta de Colores */}
-        <motion.section variants={itemVariants} aria-labelledby="palette-heading">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 id="palette-heading" className="font-display text-2xl font-semibold text-bosque">
-              Paleta de Colores
-            </h2>
-            <span className="font-mono text-xs text-tinta/70">8 tokens definidos</span>
+          <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-tinta">
+            {t.hero.description}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full bg-bosque px-5 py-2.5 font-sans text-sm font-medium text-pergamino-light transition-colors hover:bg-bosque/90"
+            >
+              <span>{t.hero.primaryCta}</span>
+              <ArrowUpRight className="h-4 w-4 text-salvia" aria-hidden="true" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-bosque/25 bg-pergamino px-5 py-2.5 font-sans text-sm font-medium text-bosque transition-colors hover:border-bosque/50"
+            >
+              <span>{t.hero.secondaryCta}</span>
+            </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-            {PALETTE.map((swatch) => (
-              <motion.div
-                key={swatch.token}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden rounded-xl border border-bosque/12 bg-pergamino-light shadow-xs"
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-bosque/10 pt-4 font-mono text-xs text-tinta/75">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
+              {PROFILE.location}
+            </span>
+            <span>{t.englishLevel}</span>
+            <span>CV: {t.cvUrl}</span>
+          </div>
+        </motion.section>
+
+        {/* #roles — Las Puertas */}
+        <section id="roles" className="scroll-mt-24 space-y-5">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.roles.eyebrow}</p>
+            <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.roles.title}</h2>
+            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
+              {t.roles.subtitle}
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {t.roles.items.map((role) => (
+              <article
+                key={role.id}
+                className="rounded-xl border border-bosque/12 bg-pergamino-light p-5 shadow-xs"
               >
-                <div className={`h-20 w-full ${swatch.bgClass} border-b border-bosque/10`} />
-                <div className="p-3">
-                  <p className="font-sans text-sm font-semibold text-bosque">{swatch.name}</p>
-                  <p className="font-mono text-xs text-dorado">{swatch.hex}</p>
-                  <p className="mt-1 font-sans text-xs leading-snug text-tinta/80">{swatch.role}</p>
-                </div>
-              </motion.div>
+                <span className="font-mono text-xs text-ciruela">{role.tag}</span>
+                <h3 className="mt-1.5 font-display text-xl font-semibold text-bosque">{role.title}</h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-tinta">{role.description}</p>
+              </article>
             ))}
           </div>
-        </motion.section>
+        </section>
 
-        {/* Espécimen Tipográfico */}
-        <motion.section
-          variants={itemVariants}
-          aria-labelledby="typography-heading"
-          className="rounded-2xl border border-bosque/12 bg-pergamino-light p-6 shadow-xs sm:p-8"
+        {/* #work — Proyectos */}
+        <section
+          id="work"
+          className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/80 p-7"
         >
-          <div className="mb-6 flex items-baseline justify-between border-b border-bosque/10 pb-3">
-            <h2 id="typography-heading" className="font-display text-2xl font-semibold text-bosque">
-              Tipografía Editorial
-            </h2>
-            <span className="font-mono text-xs text-tinta/70">Fraunces · Poppins · JetBrains Mono</span>
+          <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.work.eyebrow}</p>
+          <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.work.title}</h2>
+          <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">{t.work.subtitle}</p>
+          <p className="mt-4 inline-block rounded-full bg-salvia/25 px-3 py-1 font-mono text-xs text-bosque">
+            {t.work.comingSoon}
+          </p>
+        </section>
+
+        {/* #about — Sobre Mí */}
+        <section id="about" className="scroll-mt-24 space-y-4">
+          <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.about.eyebrow}</p>
+          <h2 className="font-display text-3xl font-semibold text-bosque">{t.about.title}</h2>
+          <div className="space-y-3 max-w-2xl">
+            {t.about.bio.map((paragraph, idx) => (
+              <p key={idx} className="font-sans text-base leading-relaxed text-tinta">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <dl className="grid gap-3 pt-2 sm:grid-cols-3">
+            {t.about.details.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-bosque/12 bg-pergamino-light p-4"
+              >
+                <dt className="font-mono text-xs uppercase tracking-wider text-dorado">{item.label}</dt>
+                <dd className="mt-1 font-sans text-sm font-medium text-bosque">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* #experience — Experiencia */}
+        <section
+          id="experience"
+          className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/80 p-7"
+        >
+          <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.experience.eyebrow}</p>
+          <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.experience.title}</h2>
+          <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
+            {t.experience.subtitle}
+          </p>
+          <p className="mt-4 font-mono text-xs text-tinta/70">{t.experience.placeholderNote}</p>
+        </section>
+      </main>
+
+      {/* #contact — Footer */}
+      <footer
+        id="contact"
+        className="scroll-mt-24 border-t border-bosque/15 bg-pergamino-light/70 px-5 py-14 sm:px-8"
+      >
+        <div className="mx-auto max-w-5xl space-y-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.footer.eyebrow}</p>
+          <h2 className="font-display text-3xl font-semibold text-bosque">{t.footer.title}</h2>
+          <p className="max-w-xl font-sans text-sm leading-relaxed text-tinta">{t.footer.subtitle}</p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-bosque px-5 py-2.5 font-sans text-sm font-medium text-pergamino-light transition-colors hover:bg-bosque/90"
+            >
+              <Mail className="h-4 w-4 text-salvia" aria-hidden="true" />
+              <span>{PROFILE.email}</span>
+            </a>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-bosque underline decoration-dorado/60 underline-offset-4 hover:text-ciruela"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-bosque underline decoration-dorado/60 underline-offset-4 hover:text-ciruela"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="space-y-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-dorado">
-                Display / Títulos — Fraunces (400, 600, 700, italic)
-              </span>
-              <p className="mt-1.5 font-display text-3xl font-bold text-bosque sm:text-4xl">
-                Diseñando productos digitales con <em className="font-normal italic text-ciruela">claridad y alma</em>.
-              </p>
-            </div>
-
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-dorado">
-                Cuerpo / UI — Poppins (300, 400, 500, 600)
-              </span>
-              <p className="mt-1.5 font-sans text-base font-normal leading-relaxed text-tinta">
-                La jerarquía visual prioriza la lectura rápida para reclutadores y líderes de producto:
-                márgenes generosos, alto contraste sobre pergamino y <span className="font-semibold text-bosque">elementos interactivos nítidos</span>.
-              </p>
-            </div>
-
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-dorado">
-                Detalles técnicos / Fechas — JetBrains Mono (400, 500)
-              </span>
-              <p className="mt-1.5 font-mono text-sm font-medium text-bosque">
-                2024 — 2026 · UX / PRODUCT DESIGN · CASE STUDY 01 · v1.0.0
-              </p>
-            </div>
+          <div className="flex flex-col justify-between gap-2 border-t border-bosque/10 pt-6 font-mono text-xs text-tinta/70 sm:flex-row">
+            <span>{t.footer.locationNote}</span>
+            <span>
+              © {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}
+            </span>
           </div>
-        </motion.section>
-      </motion.main>
+        </div>
+      </footer>
     </div>
   )
 }
