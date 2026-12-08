@@ -112,32 +112,85 @@ export const CONTENT = {
       filters: [
         { id: 'all', label: 'Todos' },
         { id: 'pm', label: 'Product & PM' },
-        { id: 'ux', label: 'UX / UI Design' },
-        { id: 'dev', label: 'Full-Stack Dev' },
+        { id: 'ux', label: 'UX/UI' },
+        { id: 'dev', label: 'Full-Stack' },
       ],
-      activeFilterNote: 'Filtro activo desde Las Puertas:',
       viewCase: 'Ver caso de estudio',
-      comingSoon: 'Galería interactiva en Etapa 5',
+      emptyState: 'No hay proyectos en esta categoría por ahora.',
+      modal: {
+        roleLabel: 'Mi rol',
+        problemLabel: 'Problema',
+        processLabel: 'Mi Rol y Proceso',
+        resultLabel: 'Resultado',
+        toolsLabel: 'Herramientas',
+        closeLabel: 'Cerrar caso de estudio',
+      },
     },
     about: {
       eyebrow: '03 · Sobre Mí',
       title: 'Curiosidad analítica con sensibilidad artesanal',
       bio: [
-        'Soy Eimmy Ochoa, diseñadora y desarrolladora enfocada en crear productos digitales humanos, ordenados y memorables desde Guayaquil, Ecuador.',
-        'Disfruto tender puentes entre diseño e ingeniería: entender el negocio, escuchar a las personas y llevar cada detalle visual hasta producción.',
+        'Soy Eimmy Ochoa, estudiante de Ingeniería en Computación en ESPOL desde Guayaquil, Ecuador. Disfruto moverme en la intersección entre estrategia de producto, diseño UX/UI y desarrollo Full-Stack.',
+        'Me motiva escuchar a las personas, ordenar la complejidad en procesos claros y cuidar cada detalle visual hasta verlo funcionando en producción.',
       ],
-      details: [
-        { label: 'Ubicación', value: 'Guayaquil, Ecuador' },
-        { label: 'Idiomas', value: 'Español (Nativo) · Inglés (B2 Alto)' },
-        { label: 'Enfoque', value: 'Product Design · UX/UI · Frontend' },
+      toolsHeading: 'Herramientas y stack',
+      toolGroups: [
+        {
+          id: 'pm',
+          label: 'Producto / PM',
+          items: ['Scrum', 'Jira', 'LaTeX', 'Validación con usuarios', 'Documentación técnica'],
+        },
+        {
+          id: 'ux',
+          label: 'UX / UI',
+          items: ['Figma', 'Wireframing', 'Prototipado', 'Arquitectura de información', 'Sistemas de diseño'],
+        },
+        {
+          id: 'dev',
+          label: 'Full-Stack',
+          items: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'SQL', 'Supabase', 'Git'],
+        },
+        {
+          id: 'ai',
+          label: 'Productividad & IA',
+          items: ['Notion', 'GitHub Copilot', 'ChatGPT / Claude', 'Flujos asistidos con IA'],
+        },
       ],
     },
     experience: {
-      eyebrow: '04 · Experiencia',
-      title: 'Trayectoria y formación',
+      eyebrow: '04 · Trayectoria',
+      title: 'Experiencia y formación',
       subtitle:
-        'Resumen cronológico de roles, proyectos clave y aprendizaje continuo.',
-      placeholderNote: 'Línea de tiempo detallada en construcción para la siguiente etapa.',
+        'Espacios donde he liderado aprendizaje, diseño curricular y fundamentos de ingeniería.',
+      items: [
+        {
+          id: 'ta-espol',
+          period: 'May 2025 – Actualidad',
+          organization: 'ESPOL',
+          role: 'Ayudante de Cátedra',
+          summary:
+            'Diseño de Software y Fundamentos de Programación: tutorías personalizadas, evaluación técnica, creación de material didáctico y puente cercano entre docentes y estudiantes.',
+          tags: ['Diseño de Software', 'Fundamentos de Programación', 'Mentoría'],
+        },
+        {
+          id: 'community-espol',
+          period: 'Abr 2026 – Sep 2026',
+          organization: 'ESPOL — Prácticas Comunitarias',
+          role: 'Proyecto Tecnologías Programables',
+          summary:
+            'Instructora y diseñadora de un currículo visual de 6 lecciones de programación tangible, culminando con validación abierta al público en la Casa Abierta ESPOL.',
+          tags: ['Currículo Visual', 'Programación Tangible', 'Casa Abierta ESPOL'],
+        },
+        {
+          id: 'degree-espol',
+          period: 'Oct 2023 – Actualidad',
+          organization: 'ESPOL',
+          role: 'Ingeniería en Computación',
+          summary:
+            '7mo semestre. Formación sólida en ingeniería de software, estructuras de datos, diseño centrado en el usuario y gestión de proyectos tecnológicos.',
+          tags: ['7mo Semestre', 'Ingeniería de Software'],
+        },
+      ],
     },
     footer: {
       eyebrow: '05 · Contacto',
@@ -252,32 +305,85 @@ export const CONTENT = {
       filters: [
         { id: 'all', label: 'All' },
         { id: 'pm', label: 'Product & PM' },
-        { id: 'ux', label: 'UX / UI Design' },
-        { id: 'dev', label: 'Full-Stack Dev' },
+        { id: 'ux', label: 'UX/UI' },
+        { id: 'dev', label: 'Full-Stack' },
       ],
-      activeFilterNote: 'Active filter from The Doors:',
       viewCase: 'Read case study',
-      comingSoon: 'Interactive gallery in Stage 5',
+      emptyState: 'No projects in this category yet.',
+      modal: {
+        roleLabel: 'My role',
+        problemLabel: 'Problem',
+        processLabel: 'My Role & Process',
+        resultLabel: 'Outcome',
+        toolsLabel: 'Tools',
+        closeLabel: 'Close case study',
+      },
     },
     about: {
       eyebrow: '03 · About Me',
       title: 'Analytical curiosity meets editorial craft',
       bio: [
-        "I'm Eimmy Ochoa, a designer and frontend builder focused on crafting humane, structured, and memorable digital products from Guayaquil, Ecuador.",
-        'I love bridging design and engineering: understanding business goals, listening closely to users, and shipping thoughtful visual details to production.',
+        "I'm Eimmy Ochoa, a Computer Science student at ESPOL based in Guayaquil, Ecuador. I thrive at the intersection of product strategy, UX/UI design, and Full-Stack engineering.",
+        'I care deeply about listening to users, turning ambiguity into clear workflows, and carrying thoughtful visual craft all the way into production.',
       ],
-      details: [
-        { label: 'Location', value: 'Guayaquil, Ecuador' },
-        { label: 'Languages', value: 'Spanish (Native) · English (B2 High)' },
-        { label: 'Focus', value: 'Product Design · UX/UI · Frontend' },
+      toolsHeading: 'Tools & stack',
+      toolGroups: [
+        {
+          id: 'pm',
+          label: 'Product / PM',
+          items: ['Scrum', 'Jira', 'LaTeX', 'User Validation', 'Technical Documentation'],
+        },
+        {
+          id: 'ux',
+          label: 'UX / UI',
+          items: ['Figma', 'Wireframing', 'Prototyping', 'Information Architecture', 'Design Systems'],
+        },
+        {
+          id: 'dev',
+          label: 'Full-Stack',
+          items: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'SQL', 'Supabase', 'Git'],
+        },
+        {
+          id: 'ai',
+          label: 'Productivity & AI',
+          items: ['Notion', 'GitHub Copilot', 'ChatGPT / Claude', 'AI-assisted Workflows'],
+        },
       ],
     },
     experience: {
       eyebrow: '04 · Experience',
-      title: 'Background & milestones',
+      title: 'Journey & education',
       subtitle:
-        'A chronological overview of roles, key initiatives, and continuous learning.',
-      placeholderNote: 'Detailed interactive timeline coming in the next stage.',
+        'Where I have led technical mentoring, visual curriculum design, and computer science foundations.',
+      items: [
+        {
+          id: 'ta-espol',
+          period: 'May 2025 – Present',
+          organization: 'ESPOL',
+          role: 'Teaching Assistant',
+          summary:
+            'Software Design & Programming Fundamentals: hands-on tutoring, technical grading, instructional material design, and acting as a bridge between faculty and students.',
+          tags: ['Software Design', 'Programming Fundamentals', 'Mentoring'],
+        },
+        {
+          id: 'community-espol',
+          period: 'Apr 2026 – Sep 2026',
+          organization: 'ESPOL — Community Service',
+          role: 'Programmable Technologies Project',
+          summary:
+            'Instructor and designer of a 6-lesson visual curriculum on tangible programming, validated live with attendees at the ESPOL Open House.',
+          tags: ['Visual Curriculum', 'Tangible Programming', 'ESPOL Open House'],
+        },
+        {
+          id: 'degree-espol',
+          period: 'Oct 2023 – Present',
+          organization: 'ESPOL',
+          role: 'B.S. in Computer Science',
+          summary:
+            '7th semester. Strong foundation in software engineering, data structures, human-centered design, and agile product delivery.',
+          tags: ['7th Semester', 'Software Engineering'],
+        },
+      ],
     },
     footer: {
       eyebrow: '05 · Contact',

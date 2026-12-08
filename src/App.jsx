@@ -3,6 +3,8 @@ import { ArrowUpRight, Mail } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import RoleDoors from './components/RoleDoors'
+import ProjectsSection from './components/ProjectsSection'
+import AboutAndExperience from './components/AboutAndExperience'
 import { useLanguage } from './context/LanguageContext'
 import { PROFILE } from './data/content'
 
@@ -29,80 +31,14 @@ export default function App() {
           {/* #roles — Las 3 Puertas interactivas */}
           <RoleDoors onEnterRole={handleEnterRole} />
 
-          {/* #work — Proyectos (conectado al filtro compartido) */}
-          <section
-            id="work"
-            className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/85 p-7 sm:p-9"
-          >
-            <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.work.eyebrow}</p>
-            <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.work.title}</h2>
-            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
-              {t.work.subtitle}
-            </p>
+          {/* #work — Casos de estudio con filtros animados y modal */}
+          <ProjectsSection
+            activeFilter={activeWorkFilter}
+            onFilterChange={setActiveWorkFilter}
+          />
 
-            {/* Barra de filtros sincronizada con RoleDoors */}
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              {t.work.filters.map((filter) => {
-                const isSelected = activeWorkFilter === filter.id
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => setActiveWorkFilter(filter.id)}
-                    aria-pressed={isSelected}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-colors ${
-                      isSelected
-                        ? 'bg-bosque text-pergamino-light'
-                        : 'border border-bosque/15 bg-pergamino text-bosque/80 hover:border-bosque/40 hover:text-bosque'
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            <p className="mt-5 inline-block rounded-full bg-salvia/25 px-3 py-1 font-mono text-xs text-bosque">
-              {t.work.comingSoon}
-            </p>
-          </section>
-
-          {/* #about — Sobre Mí */}
-          <section id="about" className="scroll-mt-24 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.about.eyebrow}</p>
-            <h2 className="font-display text-3xl font-semibold text-bosque">{t.about.title}</h2>
-            <div className="max-w-2xl space-y-3">
-              {t.about.bio.map((paragraph, idx) => (
-                <p key={idx} className="font-sans text-base leading-relaxed text-tinta">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-            <dl className="grid gap-3 pt-2 sm:grid-cols-3">
-              {t.about.details.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-bosque/12 bg-pergamino-light p-4"
-                >
-                  <dt className="font-mono text-xs uppercase tracking-wider text-dorado">{item.label}</dt>
-                  <dd className="mt-1 font-sans text-sm font-medium text-bosque">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          {/* #experience — Experiencia */}
-          <section
-            id="experience"
-            className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/80 p-7"
-          >
-            <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.experience.eyebrow}</p>
-            <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.experience.title}</h2>
-            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
-              {t.experience.subtitle}
-            </p>
-            <p className="mt-4 font-mono text-xs text-tinta/70">{t.experience.placeholderNote}</p>
-          </section>
+          {/* #about y #experience — Sobre Mí y Trayectoria */}
+          <AboutAndExperience />
         </div>
       </main>
 
