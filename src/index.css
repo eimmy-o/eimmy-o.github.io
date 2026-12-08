@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Cozy Fantasy Editorial */
+  --color-pergamino: #F3EBDD;
+  --color-pergamino-light: #FAF6EE;
+  --color-salvia: #A9BC94;
+  --color-bosque: #2F4A2C;
+  --color-tinta: #243023;
+  --color-ciruela: #6E2A4C;
+  --color-lavanda: #B9A3D6;
+  --color-dorado: #B8914A;
+
+  /* Tipografías */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-pergamino);
+    color: var(--color-bosque);
+  }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--color-pergamino);
+    color: var(--color-bosque);
+    overflow-x: hidden;
+  }
+
+  /* Textura sutil de papel pergamino con SVG noise inline (3.5% opacidad) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='parchment-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23parchment-noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-bosque);
+  }
+
+  p {
+    color: var(--color-tinta);
+  }
+
+  /* Foco visible accesible para navegación con teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: 3px;
+  }
+}
+
+/* Respeto por preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
