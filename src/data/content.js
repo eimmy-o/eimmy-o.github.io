@@ -54,30 +54,53 @@ export const CONTENT = {
     },
     roles: {
       eyebrow: '01 · Las Puertas',
-      title: 'Tres caminos, una misma visión de producto',
+      title: 'Elige una puerta para explorar cómo aporto',
       subtitle:
-        'Explora mi trabajo según el perfil que estés buscando: estrategia de producto, diseño UX/UI o implementación frontend.',
+        'Cada disciplina suma una mirada distinta al producto. Pasa el cursor o toca una puerta para ver sus entregables.',
+      deliverablesLabel: 'Entregables clave',
+      enterCta: 'Click para entrar',
+      idleTitle: 'Explora mis tres disciplinas',
+      idleHint:
+        'Pasa el cursor sobre cualquiera de las puertas para entreabrirla y descubrir cómo puedo aportar a tu equipo.',
       items: [
         {
-          id: 'product',
-          tag: 'Estrategia & Descubrimiento',
-          title: 'Product Design',
-          description:
-            'Definición de problemas, priorización centrada en impacto y diseño de flujos de extremo a extremo.',
+          id: 'pm',
+          plaque: 'PRODUCT & PM',
+          doorNumber: '01',
+          tagline: 'Visión de producto, priorización y entrega ágil.',
+          deliverables: [
+            'Planificación ágil (Scrum & Jira)',
+            'Levantamiento de requerimientos',
+            'Validación con usuarios',
+            'Documentación técnica (LaTeX)',
+            'Coordinación de equipos',
+          ],
         },
         {
           id: 'ux',
-          tag: 'Investigación & Sistemas',
-          title: 'UX / UI Editorial',
-          description:
-            'Arquitectura de información, prototipado iterativo, pruebas de usabilidad y sistemas de diseño coherentes.',
+          plaque: 'UX / UI DESIGN',
+          doorNumber: '02',
+          tagline: 'Interfaces claras, investigadas y con sensibilidad editorial.',
+          deliverables: [
+            'Wireframing y prototipado en Figma',
+            'Arquitectura de información',
+            'Diseño de interfaces limpias',
+            'Pruebas de usabilidad',
+            'Sistemas de diseño',
+          ],
         },
         {
-          id: 'frontend',
-          tag: 'Código & Micro-interacciones',
-          title: 'Creative Frontend',
-          description:
-            'Interfaces responsivas en React y Tailwind con animaciones cuidadas y foco en accesibilidad y rendimiento.',
+          id: 'dev',
+          plaque: 'FULL-STACK DEV',
+          doorNumber: '03',
+          tagline: 'Código mantenible del frontend a la base de datos.',
+          deliverables: [
+            'React, React Native & TypeScript',
+            'Node.js & Python',
+            'Bases de datos SQL & Supabase',
+            'Integración de APIs REST',
+            'Git & despliegue continuo',
+          ],
         },
       ],
     },
@@ -86,8 +109,15 @@ export const CONTENT = {
       title: 'Casos de estudio y trabajo reciente',
       subtitle:
         'Selección curada de proyectos donde conecté necesidades reales de personas con soluciones medibles.',
+      filters: [
+        { id: 'all', label: 'Todos' },
+        { id: 'pm', label: 'Product & PM' },
+        { id: 'ux', label: 'UX / UI Design' },
+        { id: 'dev', label: 'Full-Stack Dev' },
+      ],
+      activeFilterNote: 'Filtro activo desde Las Puertas:',
       viewCase: 'Ver caso de estudio',
-      comingSoon: 'Próximamente en Etapa 4',
+      comingSoon: 'Galería interactiva en Etapa 5',
     },
     about: {
       eyebrow: '03 · Sobre Mí',
@@ -164,30 +194,53 @@ export const CONTENT = {
     },
     roles: {
       eyebrow: '01 · The Doors',
-      title: 'Three lenses, one cohesive product craft',
+      title: 'Choose a door to explore how I work',
       subtitle:
-        'Explore my work through the role you are hiring for: product strategy, UX/UI craft, or frontend implementation.',
+        'Each discipline brings a distinct lens to product building. Hover or tap a door to reveal its key deliverables.',
+      deliverablesLabel: 'Key deliverables',
+      enterCta: 'Click to enter',
+      idleTitle: 'Explore my three disciplines',
+      idleHint:
+        'Hover over any door to swing it ajar and discover how I can contribute to your team.',
       items: [
         {
-          id: 'product',
-          tag: 'Strategy & Discovery',
-          title: 'Product Design',
-          description:
-            'Problem framing, impact-driven prioritization, and end-to-end user journey design.',
+          id: 'pm',
+          plaque: 'PRODUCT & PM',
+          doorNumber: '01',
+          tagline: 'Product vision, prioritization, and agile delivery.',
+          deliverables: [
+            'Agile planning (Scrum & Jira)',
+            'Requirements gathering',
+            'User validation',
+            'Technical documentation (LaTeX)',
+            'Cross-functional team coordination',
+          ],
         },
         {
           id: 'ux',
-          tag: 'Research & Systems',
-          title: 'Editorial UX / UI',
-          description:
-            'Information architecture, iterative prototyping, usability testing, and scalable design systems.',
+          plaque: 'UX / UI DESIGN',
+          doorNumber: '02',
+          tagline: 'Clear, research-backed interfaces with editorial craft.',
+          deliverables: [
+            'Wireframing & prototyping in Figma',
+            'Information architecture',
+            'Clean interface design',
+            'Usability testing',
+            'Design systems',
+          ],
         },
         {
-          id: 'frontend',
-          tag: 'Code & Micro-interactions',
-          title: 'Creative Frontend',
-          description:
-            'Responsive React and Tailwind interfaces with fluid motion, accessibility, and performance in mind.',
+          id: 'dev',
+          plaque: 'FULL-STACK DEV',
+          doorNumber: '03',
+          tagline: 'Maintainable code from frontend to database.',
+          deliverables: [
+            'React, React Native & TypeScript',
+            'Node.js & Python',
+            'SQL & Supabase databases',
+            'REST API integration',
+            'Git & continuous deployment',
+          ],
         },
       ],
     },
@@ -196,8 +249,15 @@ export const CONTENT = {
       title: 'Case studies & recent projects',
       subtitle:
         'A curated selection of projects connecting real human needs with measurable product outcomes.',
+      filters: [
+        { id: 'all', label: 'All' },
+        { id: 'pm', label: 'Product & PM' },
+        { id: 'ux', label: 'UX / UI Design' },
+        { id: 'dev', label: 'Full-Stack Dev' },
+      ],
+      activeFilterNote: 'Active filter from The Doors:',
       viewCase: 'Read case study',
-      comingSoon: 'Coming in Stage 4',
+      comingSoon: 'Interactive gallery in Stage 5',
     },
     about: {
       eyebrow: '03 · About Me',

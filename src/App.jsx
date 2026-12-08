@@ -1,11 +1,22 @@
+import { useState } from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import RoleDoors from './components/RoleDoors'
 import { useLanguage } from './context/LanguageContext'
 import { PROFILE } from './data/content'
 
 export default function App() {
   const { t } = useLanguage()
+  const [activeWorkFilter, setActiveWorkFilter] = useState('all')
+
+  const handleEnterRole = (roleId) => {
+    setActiveWorkFilter(roleId)
+    const workSection = document.getElementById('work')
+    if (workSection) {
+      workSection.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <div id="top" className="min-h-screen bg-pergamino text-bosque">
@@ -14,40 +25,44 @@ export default function App() {
       <main>
         <Hero />
 
-        <div className="mx-auto max-w-6xl space-y-20 px-5 pt-10 pb-20 sm:px-8">
-          {/* #roles — Las Puertas */}
-          <section id="roles" className="scroll-mt-24 space-y-5">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.roles.eyebrow}</p>
-              <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.roles.title}</h2>
-              <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
-                {t.roles.subtitle}
-              </p>
-            </div>
+        <div className="mx-auto max-w-6xl space-y-24 px-5 pt-12 pb-20 sm:px-8">
+          {/* #roles — Las 3 Puertas interactivas */}
+          <RoleDoors onEnterRole={handleEnterRole} />
 
-            <div className="grid gap-4 md:grid-cols-3">
-              {t.roles.items.map((role) => (
-                <article
-                  key={role.id}
-                  className="rounded-xl border border-bosque/12 bg-pergamino-light p-5 shadow-xs"
-                >
-                  <span className="font-mono text-xs text-ciruela">{role.tag}</span>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-bosque">{role.title}</h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-tinta">{role.description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* #work — Proyectos */}
+          {/* #work — Proyectos (conectado al filtro compartido) */}
           <section
             id="work"
-            className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/80 p-7"
+            className="scroll-mt-24 rounded-2xl border border-bosque/12 bg-pergamino-light/85 p-7 sm:p-9"
           >
             <p className="font-mono text-xs uppercase tracking-wider text-dorado">{t.work.eyebrow}</p>
             <h2 className="mt-1 font-display text-3xl font-semibold text-bosque">{t.work.title}</h2>
-            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">{t.work.subtitle}</p>
-            <p className="mt-4 inline-block rounded-full bg-salvia/25 px-3 py-1 font-mono text-xs text-bosque">
+            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-tinta">
+              {t.work.subtitle}
+            </p>
+
+            {/* Barra de filtros sincronizada con RoleDoors */}
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {t.work.filters.map((filter) => {
+                const isSelected = activeWorkFilter === filter.id
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    onClick={() => setActiveWorkFilter(filter.id)}
+                    aria-pressed={isSelected}
+                    className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-colors ${
+                      isSelected
+                        ? 'bg-bosque text-pergamino-light'
+                        : 'border border-bosque/15 bg-pergamino text-bosque/80 hover:border-bosque/40 hover:text-bosque'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            <p className="mt-5 inline-block rounded-full bg-salvia/25 px-3 py-1 font-mono text-xs text-bosque">
               {t.work.comingSoon}
             </p>
           </section>
