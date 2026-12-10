@@ -220,7 +220,7 @@ export default function LanyardBadge() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{ perspective: 1100 }}
-          className="-mt-2 w-full"
+          className="-mt-9 w-full"
         >
           {/* Capa de inclinación 3D por cursor */}
           <motion.div
@@ -255,7 +255,7 @@ export default function LanyardBadge() {
               >
                 {/* Ranura superior + encabezado */}
                 <div>
-                  <div className="mx-auto mb-3.5 h-2 w-12 rounded-full border border-bosque/15 bg-pergamino shadow-inner" />
+                  <div className="mx-auto mb-3.5 h-2 w-10 rounded-full border border-bosque/15 bg-pergamino shadow-inner" />
 
                   <div className="flex items-center justify-between font-mono text-[10px] font-medium tracking-widest text-bosque/65">
                     <span>{badgeCopy.idLabel}</span>
@@ -264,13 +264,13 @@ export default function LanyardBadge() {
                 </div>
 
                 {/* Marco cuadrado/redondeado para mini-me-badge.png */}
-                <div className="relative mx-auto my-3 aspect-square w-full max-w-[210px] overflow-hidden rounded-2xl border border-bosque/12 bg-pergamino shadow-inner">
+                <div className="relative mx-auto my-3 aspect-square w-full max-w-[310px] overflow-hidden rounded-2xl border border-bosque/12 bg-pergamino shadow-inner">
                   {!imgError ? (
                     <img
                       src={PROFILE.assets.badge}
                       alt={PROFILE.name}
                       onError={() => setImgError(true)}
-                      className="h-full w-full object-cover"
+                      className="h-auto w-full object-cover"
                     />
                   ) : (
                     <PortraitFallback />
@@ -309,7 +309,7 @@ export default function LanyardBadge() {
               >
                 {/* Ranura superior + encabezado */}
                 <div>
-                  <div className="mx-auto mb-4 h-2 w-12 rounded-full border border-pergamino/20 bg-tinta/60" />
+                  <div className="mx-auto mb-4 h-2 w-10 rounded-full border border-pergamino/20 bg-tinta/60" />
 
                   <div className="flex items-center justify-between border-b border-pergamino/15 pb-3">
                     <div>
